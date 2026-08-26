@@ -1,5 +1,9 @@
 const whatsApp = "https://wa.me/6589950821?text=Hi%2C%20I%20would%20like%20to%20discuss%20website%20management.";
 const instagram = "https://www.instagram.com/k4.yden/";
+const websiteClients = [
+  { name: "JW Badminton", domain: "jwbadminton.sg", href: "https://jwbadminton.sg/", mark: "JW" },
+  { name: "Altivon Resume", domain: "altivonsg.netlify.app", href: "https://altivonsg.netlify.app/", mark: "CV" },
+];
 
 export default function WebsiteManagementPage() {
   return (
@@ -20,14 +24,18 @@ export default function WebsiteManagementPage() {
 
       <section className="website-client-section" aria-labelledby="website-clients-title">
         <h2 id="website-clients-title">Website clients.</h2>
-        <a className="website-client" href="https://jwbadminton.sg/" target="_blank" rel="noreferrer">
-          <span className="website-client-mark" aria-hidden="true">JW</span>
-          <div>
-            <h3>JW Badminton</h3>
-            <p>jwbadminton.sg</p>
-          </div>
-          <b>Visit website ↗</b>
-        </a>
+        <div className="website-client-grid">
+          {websiteClients.map((client) => (
+            <a className="website-client" href={client.href} target="_blank" rel="noreferrer" key={client.href}>
+              <span className="website-client-mark" aria-hidden="true">{client.mark}</span>
+              <div>
+                <h3>{client.name}</h3>
+                <p>{client.domain}</p>
+              </div>
+              <b>Visit website ↗</b>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="social-contact">

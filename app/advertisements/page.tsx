@@ -42,7 +42,6 @@ export default function AdvertisementsPage() {
                 <source src={video.src} type="video/mp4" />
                 Your browser does not support embedded video.
               </video>
-              <figcaption>{video.title}</figcaption>
             </figure>
           ))}
         </div>

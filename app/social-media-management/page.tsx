@@ -33,13 +33,17 @@ export default function SocialMediaManagementPage() {
         <div className="client-grid">
           {clients.map((client, index) => (
             <a href={client.href} target="_blank" rel="noreferrer" className={`client-card client-${index + 1}`} key={client.handle}>
-              {client.image ? (
-                // Native images keep the supplied originals untouched and avoid remote optimisation.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="client-photo" src={client.image} alt={client.alt} loading="lazy" />
-              ) : <div className="client-mark" aria-hidden="true">{client.name.charAt(0)}</div>}
-              <div><h3>{client.name}</h3><p>{client.handle}</p></div>
-              <span>Open {client.platform} ↗</span>
+              <div className="client-visual">
+                {client.image ? (
+                  // Native images keep the supplied originals untouched and avoid remote optimisation.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="client-photo" src={client.image} alt={client.alt} loading="lazy" />
+                ) : <div className="client-mark" aria-hidden="true">{client.name.charAt(0)}</div>}
+              </div>
+              <div className="client-meta">
+                <div><h3>{client.name}</h3><p>{client.handle}</p></div>
+                <span>Open {client.platform} ↗</span>
+              </div>
             </a>
           ))}
         </div>

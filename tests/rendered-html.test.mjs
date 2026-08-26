@@ -65,6 +65,7 @@ test("renders playable advertising work on its own page", async () => {
   assert.match(html, /media\/ugc-video-raw\.mp4/i);
   assert.match(html, /media\/miso-baking-tray\.mp4/i);
   assert.match(html, /media\/img-7966\.mp4/i);
+  assert.doesNotMatch(html, /<figcaption/i);
 });
 
 test("renders website management clients on their own page", async () => {
@@ -75,6 +76,8 @@ test("renders website management clients on their own page", async () => {
   assert.match(html, /Website Management \| VTCSocial/i);
   assert.match(html, /JW Badminton/i);
   assert.match(html, /https:\/\/jwbadminton\.sg\//i);
+  assert.match(html, /Altivon Resume/i);
+  assert.match(html, /https:\/\/altivonsg\.netlify\.app\//i);
 });
 
 test("renders the full modeling photography gallery", async () => {
@@ -87,6 +90,7 @@ test("renders the full modeling photography gallery", async () => {
   assert.match(html, /media\/modeling-miso-pose\.png/i);
   assert.match(html, /media\/modeling-outdoor-rings\.jpg/i);
   assert.match(html, /media\/modeling-cat-portrait\.jpg/i);
+  assert.doesNotMatch(html, /<figcaption/i);
 });
 
 test("keeps the signature interaction and publishing route", async () => {
@@ -107,6 +111,9 @@ test("keeps the signature interaction and publishing route", async () => {
   assert.match(css, /cybernetic-shell-portrait\.png/);
   assert.match(css, /futuristic-portrait\.png/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(socialPage, /client-visual/);
+  assert.match(socialPage, /client-meta/);
+  assert.doesNotMatch(css, /\.client-card:after/);
   assert.match(exporter, /advertisements\/index\.html/);
   assert.match(exporter, /modeling-photography\/index\.html/);
   assert.match(exporter, /social-media-management\/index\.html/);
