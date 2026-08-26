@@ -25,6 +25,7 @@ test("server-renders the concise VTCSocial home page", async () => {
   assert.match(html, /Advertisements/);
   assert.match(html, /Social Media Management/);
   assert.match(html, /Website Management/);
+  assert.match(html, /AI Powered Tools\/Bots/);
   assert.match(html, /instagram\.com\/k4\.yden\//i);
   assert.match(html, /wa\.me\/6589950821/i);
   assert.doesNotMatch(html, /Selected work|mailto:|<form|Yuna Pie XO|Hananorii|Altivon SG/i);
@@ -76,8 +77,9 @@ test("renders website management clients on their own page", async () => {
   assert.match(html, /Website Management \| VTCSocial/i);
   assert.match(html, /JW Badminton/i);
   assert.match(html, /https:\/\/jwbadminton\.sg\//i);
-  assert.match(html, /Altivon Resume/i);
+  assert.match(html, /AltivonSG Official/i);
   assert.match(html, /https:\/\/altivonsg\.netlify\.app\//i);
+  assert.match(html, /media\/altivon-profile\.jpeg/i);
 });
 
 test("renders the full modeling photography gallery", async () => {

@@ -36,6 +36,14 @@ const services = [
     external: false,
     className: "creative-tech",
   },
+  {
+    name: "AI Powered Tools/Bots",
+    description: "Practical AI tools and bots shaped around your business workflows.",
+    action: "Discuss an AI tool",
+    href: whatsApp("Hi, I'm interested in an AI powered tool or bot for my business. I would like to discuss what can be built."),
+    external: true,
+    className: "ai-tools",
+  },
 ];
 
 export default function Home() {

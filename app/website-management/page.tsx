@@ -1,8 +1,8 @@
 const whatsApp = "https://wa.me/6589950821?text=Hi%2C%20I%20would%20like%20to%20discuss%20website%20management.";
 const instagram = "https://www.instagram.com/k4.yden/";
 const websiteClients = [
-  { name: "JW Badminton", domain: "jwbadminton.sg", href: "https://jwbadminton.sg/", mark: "JW" },
-  { name: "Altivon Resume", domain: "altivonsg.netlify.app", href: "https://altivonsg.netlify.app/", mark: "CV" },
+  { name: "JW Badminton", domain: "jwbadminton.sg", href: "https://jwbadminton.sg/", mark: "JW", image: null },
+  { name: "AltivonSG Official", domain: "altivonsg.netlify.app", href: "https://altivonsg.netlify.app/", mark: "AV", image: "/media/altivon-profile.jpeg" },
 ];
 
 export default function WebsiteManagementPage() {
@@ -26,7 +26,12 @@ export default function WebsiteManagementPage() {
         <h2 id="website-clients-title">Website clients.</h2>
         <div className="website-client-grid">
           {websiteClients.map((client) => (
-            <a className="website-client" href={client.href} target="_blank" rel="noreferrer" key={client.href}>
+            <a className={`website-client${client.image ? " website-client-with-image" : ""}`} href={client.href} target="_blank" rel="noreferrer" key={client.href}>
+              {client.image ? (
+                // Native images preserve the supplied artwork without remote processing.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="website-client-image" src={client.image} alt="Altivon brand artwork" loading="lazy" />
+              ) : null}
               <span className="website-client-mark" aria-hidden="true">{client.mark}</span>
               <div>
                 <h3>{client.name}</h3>
