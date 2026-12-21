@@ -10,6 +10,9 @@ body.open .chart{transform:scale(1.08)}dialog{position:fixed;inset:0 0 0 auto;wi
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 
 dialog.automation-drawer { width: min(940px, 100vw); }
+.pipeline-preview { margin: 24px 0 0; }
+.pipeline-preview img { display: block; width: 100%; height: auto; border: 1px solid #52628f; border-radius: 8px; }
+.pipeline-preview figcaption { margin-top: 8px; color: #bfcede; font-size: .85rem; }
 #robo-preview iframe {
   display: block;
   width: 100%;
