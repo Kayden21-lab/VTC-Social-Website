@@ -4,7 +4,8 @@ const sections = [...document.querySelectorAll('dialog section')];
 const dialog = document.querySelector('dialog');
 const chart = document.querySelector('.chart');
 const tip = document.querySelector('#tip');
-const anchors = [[21,43],[48,29],[51,67],[80,51]];
+const anchors = [[21,43],[48,29],[51,67],[80,51],[81,76]];
+const roboPreview = document.querySelector('#robo-preview');
 let selected = 0;
 function highlight(index) {
   selected = index;
@@ -18,6 +19,16 @@ function highlight(index) {
 function openDrawer(index) {
   highlight(index);
   sections.forEach((section, i) => section.hidden = i !== index);
+  const showRobo = sections[index].id === 'automations';
+  dialog.classList.toggle('automation-drawer', showRobo);
+  if (showRobo && !roboPreview.firstElementChild) {
+    const frame = document.createElement('iframe');
+    frame.title = 'Interactive Robo House';
+    frame.setAttribute('sandbox', 'allow-scripts');
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = 'robo-house.html';
+    roboPreview.append(frame);
+  }
   dialog.showModal();
   dialog.scrollTop = 0;
   document.body.classList.add('open');
@@ -31,6 +42,7 @@ menu.forEach((button, i) => {
 });
 document.querySelector('#close').onclick = () => dialog.close();
 dialog.addEventListener('close', () => {
+  roboPreview.replaceChildren();
   document.body.classList.remove('open');
   dialog.querySelectorAll('video').forEach(video => video.pause());
   menu[selected].focus();
